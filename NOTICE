@@ -1,0 +1,98 @@
+Theorema-Cell-1
+Copyright 2026 Theorema AI
+
+This software, its source code (`src/`, `train.py`, `infer.py`, `benchmarks/`,
+`scripts/`, `tests/`), and the pre-fitted model weights distributed on Hugging Face
+(`TheoremaAI/theorema-cell-1`, `weights/`) are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (`CC BY-NC-SA 4.0`,
+see `LICENSE`) for non-commercial research use. For commercial licensing inquiries,
+contact Theorema AI (https://www.theorema.ai).
+The simulation splitter in `benchmarks/run_systema.py` adapts code from GEARS
+(https://github.com/snap-stanford/GEARS, MIT License; full copyright and permission
+notice included below).
+
+================================================================================
+Attribution for Upstream Public Datasets & Biological Priors in `weights/`
+================================================================================
+
+The pre-fitted reference checkpoints and biological prior tables distributed under
+`weights/` incorporate derived statistical summaries and gene-relationship tables
+from the following permissively licensed public scientific resources:
+
+1. STRING v12.0 Protein-Protein Interaction Network (`CC BY 4.0`)
+   - Szklarczyk, D. et al. (2023). The STRING database in 2023: protein-protein
+     association networks and functional enrichment analyses for any sequenced genome
+     of interest. Nucleic Acids Research, 51(D1), D638-D646.
+   - Upstream URL: https://string-db.org/ (restricted strictly to `experimental` and
+     `database` channels; `textmining` and `coexpression` channels excluded).
+   - License: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+
+2. Gene Ontology (`GO`) Human Annotations — BP, CC, and MF (`CC BY 4.0`)
+   - The Gene Ontology Consortium (2023). The Gene Ontology knowledgebase in 2023.
+     Genetics, 224(1), iyad031.
+   - Upstream URL: https://ftp.ebi.ac.uk/pub/databases/GO/goa/old/HUMAN/goa_human.gaf.249.gz (EBI GOA Release 249).
+   - License: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+
+3. Reactome Pathway Database (`CC0 1.0` / `CC BY 4.0`)
+   - Milacic, M. et al. (2024). The Reactome Pathway Knowledgebase 2024.
+     Nucleic Acids Research, 52(D1), D672-D678.
+   - Upstream URL: https://download.reactome.org/98/UniProt2Reactome.txt (Reactome Release 98).
+   - License: Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+
+4. Public Perturb-seq Functional Genomics Screens (`CC BY 4.0` / Public NCBI GEO)
+   - Replogle, J. M. et al. (2022). Mapping information-rich genotype-phenotype
+     landscapes with genome-scale Perturb-seq. Cell, 185(14), 2559-2575 (`CC BY 4.0`,
+     Figshare 35774443, 35775581, 38349302; Hugging Face dataset
+     `arcinstitute/Replogle-Nadig-Preprint`, pinned revision
+     `833d2be9f604dd656ebaddf875d9ad3fbf5dda0d`, `replogle.h5ad` SHA-256
+     `2c53aadd1bbbaee7604b579b2592034a0b9d9bfa9eecfc6cdc622a9d2e205c77`).
+   - Nadig, A. et al. (2025). Transcriptome-wide analysis of differential expression
+     in perturbation atlases. Nature Genetics, 57(5), 1228-1237 (Public NCBI GEO `GSE264667`;
+     optional evaluation baselines pinned to `arcinstitute/Replogle-Nadig-Models` rev
+     `a2e587fa9493c9501efc21361dbd92efe2268fa5`, `arcinstitute/ST-HVG-Replogle` rev
+     `60c3810286eb3ac36387b6eeb0b5b921cc3576e0`, and `arcinstitute/ST-SE-Replogle` rev
+     `0fa8874b6e3bdf909b09c53c97ad5dc58b18a08f`).
+   - Adamson, B. et al. (2016). A multiplexed single-cell CRISPR screening platform
+     enables systematic dissection of the unfolded protein response. Cell, 167(7),
+     1867-1882 (Public NCBI GEO `GSE90546` / Harvard Dataverse `CC0`).
+   - Norman, T. M. et al. (2019). Exploring genetic interaction manifolds constructed
+     from rich single-cell phenotypes. Science, 365(6455), 786-793 (Public NCBI GEO
+     `GSE133344` / Harvard Dataverse `CC0`).
+
+Note for Private / Proprietary Screen Training:
+When running `train.py` on confidential internal screens (both `--task transport` and
+`--task unseen_perturbation`), pass `--privatize` to export strictly primal rank-reduced
+operator weights (`privatize=True`), omitting all per-perturbation training response
+matrices (`y_fit`, `x_slot_feats`) and target-gene manifests (`fit_targets`), with an
+expected ~0.002 Pearson Δ trade-off on transport and +0.008..+0.012 Pearson Δ_pert gain
+on genome-wide unseen_perturbation.
+
+================================================================================
+Third-Party Software License Notice — GEARS (`benchmarks/run_systema.py`)
+================================================================================
+
+The `simulation` data-splitting helper (`_gears_get_simulation_split`) in
+`benchmarks/run_systema.py` adapts code from `snap-stanford/GEARS`
+(https://github.com/snap-stanford/GEARS) under the MIT License:
+
+MIT License
+
+Copyright (c) 2022 Yusuf Roohani, Kexin Huang, Jure Leskovec
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
